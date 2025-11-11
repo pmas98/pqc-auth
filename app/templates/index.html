@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>PQC Auth Demo</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+	<header>
+		<h1>PQC Auth Demo</h1>
+		<p>Classic RSA JWT, toy factoring/forgery demo, and post-quantum migration.</p>
+	</header>
+
+	<main>
+		<section id="classic" class="section">
+			<h2>Classic (vulnerable in a quantum future)</h2>
+			<div class="card">
+				<h3>Issue JWT (RS256 over RSA-2048)</h3>
+				<label>Subject:
+					<input id="classic-sub" value="alice" />
+				</label>
+				<button id="classic-issue">Issue Token</button>
+				<div class="out-wrap">
+					<div class="out-header">
+						<span class="out-label">JWT Token</span>
+						<button id="classic-copy" class="copy-btn" title="Copy token">Copy</button>
+					</div>
+					<pre id="classic-token" class="out"></pre>
+				</div>
+			</div>
+			<div class="card">
+				<h3>Access Protected API</h3>
+				<button id="classic-call" disabled>GET /protected/classic</button>
+				<div class="out-wrap">
+					<div class="out-header">
+						<span class="out-label">API Response</span>
+					</div>
+					<pre id="classic-result" class="out"></pre>
+				</div>
+			</div>
+		</section>
+
+		<section id="toy" class="section">
+			<h2>Toy "quantum" break (concept demo)</h2>
+			<p>This factors a deliberately small RSA key (256-bit) to recover the private key and forge a JWT.</p>
+			<div class="card">
+				<h3>Issue Toy JWT (weak RSA-256)</h3>
+				<label>Subject:
+					<input id="toy-sub" value="bob" />
+				</label>
+				<button id="toy-issue">Issue Toy Token</button>
+				<div class="out-wrap">
+					<div class="out-header">
+						<span class="out-label">JWT Token</span>
+						<button id="toy-copy" class="copy-btn" title="Copy token">Copy</button>
+					</div>
+					<pre id="toy-token" class="out"></pre>
+				</div>
+			</div>
+			<div class="card">
+				<h3>Forge Admin Token by Factoring</h3>
+				<button id="toy-forge" disabled>Forge</button>
+				<div class="out-wrap">
+					<div class="out-header">
+						<span class="out-label">Forged JWT Token</span>
+						<button id="toy-forged-copy" class="copy-btn" title="Copy forged token">Copy</button>
+					</div>
+					<pre id="toy-forged" class="out"></pre>
+				</div>
+			</div>
+			<div class="card">
+				<h3>Access Protected API With Forged Token</h3>
+				<button id="toy-call" disabled>GET /protected/toy</button>
+				<div class="out-wrap">
+					<div class="out-header">
+						<span class="out-label">API Response</span>
+					</div>
+					<pre id="toy-result" class="out"></pre>
+				</div>
+			</div>
+		</section>
+
+		<section id="pq" class="section">
+			<h2>Post-Quantum Migration</h2>
+			<p>PQ-only (ML-DSA-65) signatures.</p>
+
+			<div class="grid">
+				<div class="card">
+					<h3>PQ-only (ML-DSA-65)</h3>
+					<label>Subject:
+						<input id="pq-sub" value="carol" />
+					</label>
+					<button id="pq-issue">Issue PQ Token</button>
+					<div class="out-wrap">
+						<div class="out-header">
+							<span class="out-label">PQ Token (JSON)</span>
+							<button id="pq-copy" class="copy-btn" title="Copy token JSON">Copy</button>
+						</div>
+						<pre id="pq-token" class="out"></pre>
+					</div>
+					<h4>Verify</h4>
+					<button id="pq-verify" disabled>POST /protected/pq</button>
+					<div class="out-wrap">
+						<div class="out-header">
+							<span class="out-label">API Response</span>
+						</div>
+						<pre id="pq-result" class="out"></pre>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+	</footer>
+
+	<script src="/static/script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,108 @@
+:root {
+	--bg: #0f172a;
+	--panel: #111827;
+	--text: #e5e7eb;
+	--muted: #93c5fd;
+	--accent: #60a5fa;
+	--border: #1f2937;
+	--ok: #22c55e;
+	--warn: #f59e0b;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	background: linear-gradient(180deg, #0b1022, var(--bg));
+	color: var(--text);
+	min-height: 100vh;
+}
+header {
+	padding: 24px 16px 8px;
+	max-width: 1024px;
+	margin: 0 auto;
+}
+h1 { margin: 0 0 8px; font-size: 28px; }
+p { margin: 0; color: #cbd5e1; }
+main {
+	max-width: 1024px;
+	margin: 16px auto;
+	padding: 0 16px 32px;
+	display: grid;
+	gap: 16px;
+}
+.section { display: block; }
+.card {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 16px;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+label { display: block; margin: 8px 0; color: #cbd5e1; }
+input {
+	background: #0b1224;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	color: var(--text);
+	padding: 8px 10px;
+	min-width: 220px;
+}
+button {
+	background: linear-gradient(180deg, #1d4ed8, #1e40af);
+	color: white;
+	border: 0;
+	border-radius: 8px;
+	padding: 8px 12px;
+	cursor: pointer;
+	margin-top: 8px;
+}
+button:hover { filter: brightness(1.05); }
+button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	filter: none;
+}
+.out {
+	background: #0b1224;
+	border: 1px solid var(--border);
+	color: #d1d5db;
+	padding: 10px;
+	border-radius: 8px;
+	overflow: auto;
+	max-height: 280px;
+	white-space: pre-wrap;
+}
+.out-wrap { margin-top: 8px; }
+.out-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 6px;
+}
+.out-label {
+	font-size: 12px;
+	color: #9ca3af;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.copy-btn {
+	background: linear-gradient(180deg, #334155, #1f2937);
+	border: 1px solid #374151;
+	padding: 6px 10px;
+	font-size: 12px;
+}
+.copy-btn:hover { filter: brightness(1.05); }
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 16px;
+}
+.note { color: var(--muted); }
+footer {
+	max-width: 1024px;
+	margin: 8px auto 24px;
+	padding: 0 16px;
+	color: #9ca3af;
+}
+
+
